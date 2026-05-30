@@ -53,8 +53,10 @@ pip install \
     huggingface_hub safetensors
 
 # ---- 4. CUDA submodules (compiled against cuda-11.8, sm_80) ----
-pip install submodules/diff-gaussian-rasterization-confidence
-pip install submodules/simple-knn
+# --no-build-isolation: setup.py imports torch at build time; the isolated
+# PEP517 build env has no torch, so reuse the env we just populated.
+pip install --no-build-isolation submodules/diff-gaussian-rasterization-confidence
+pip install --no-build-isolation submodules/simple-knn
 
 # ---- 5. final verification ----
 python - <<'PY'
